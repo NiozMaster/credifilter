@@ -1,0 +1,284 @@
+<div class="loan-application-container">
+  <div class="form-card">
+    <h2>Solicitud de Préstamo</h2>
+    <p class="form-description">Complete el formulario para evaluar su elegibilidad</p>
+
+    <form (ngSubmit)="onSubmit()" #loanForm="ngForm">
+      <!-- Información Personal -->
+      <section class="form-section">
+        <h3>Información Personal</h3>
+        
+        <div class="form-group">
+          <label for="nombreCompleto">Nombre Completo *</label>
+          <input 
+            type="text" 
+            id="nombreCompleto" 
+            name="nombreCompleto"
+            [(ngModel)]="application.nombreCompleto"
+            class="form-control"
+            [class.error]="submitted && getErrorMessage('nombreCompleto')"
+            required>
+          <span class="error-message" *ngIf="submitted && getErrorMessage('nombreCompleto')">
+            {{ getErrorMessage('nombreCompleto') }}
+          </span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              [(ngModel)]="application.email"
+              class="form-control"
+              [class.error]="submitted && getErrorMessage('email')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('email')">
+              {{ getErrorMessage('email') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input 
+              type="tel" 
+              id="telefono" 
+              name="telefono"
+              [(ngModel)]="application.telefono"
+              class="form-control"
+              [class.error]="submitted && getErrorMessage('telefono')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('telefono')">
+              {{ getErrorMessage('telefono') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="edad">Edad *</label>
+          <input 
+            type="number" 
+            id="edad" 
+            name="edad"
+            [(ngModel)]="application.edad"
+            class="form-control"
+            min="18"
+            max="100"
+            [class.error]="submitted && getErrorMessage('edad')"
+            required>
+          <span class="error-message" *ngIf="submitted && getErrorMessage('edad')">
+            {{ getErrorMessage('edad') }}
+          </span>
+        </div>
+      </section>
+
+      <!-- Información Financiera -->
+      <section class="form-section">
+        <h3>Información Financiera</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ingresosMensuales">Ingresos Mensuales ($) *</label>
+            <input 
+              type="number" 
+              id="ingresosMensuales" 
+              name="ingresosMensuales"
+              [(ngModel)]="application.ingresosMensuales"
+              class="form-control"
+              min="0"
+              step="0.01"
+              [class.error]="submitted && getErrorMessage('ingresosMensuales')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('ingresosMensuales')">
+              {{ getErrorMessage('ingresosMensuales') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="gastosMensuales">Gastos Mensuales ($) *</label>
+            <input 
+              type="number" 
+              id="gastosMensuales" 
+              name="gastosMensuales"
+              [(ngModel)]="application.gastosMensuales"
+              class="form-control"
+              min="0"
+              step="0.01"
+              [class.error]="submitted && getErrorMessage('gastosMensuales')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('gastosMensuales')">
+              {{ getErrorMessage('gastosMensuales') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="info-box" *ngIf="application.ingresosMensuales > 0 && application.gastosMensuales >= 0">
+          <p><strong>Capacidad de Pago:</strong> ${{ capacidadPago | number:'1.2-2' }} / mes</p>
+        </div>
+      </section>
+
+      <!-- Detalles del Préstamo -->
+      <section class="form-section">
+        <h3>Detalles del Préstamo</h3>
+        
+        <div class="form-group">
+          <label for="tipoProducto">Tipo de Producto *</label>
+          <select 
+            id="tipoProducto" 
+            name="tipoProducto"
+            [(ngModel)]="application.tipoProducto"
+            class="form-control"
+            required>
+            <option value="prestamo">Préstamo Personal</option>
+            <option value="financiamiento">Financiamiento</option>
+            <option value="tarjeta-credito">Tarjeta de Crédito</option>
+            <option value="hipoteca">Hipoteca</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="montoSolicitado">Monto Solicitado ($) *</label>
+            <input 
+              type="number" 
+              id="montoSolicitado" 
+              name="montoSolicitado"
+              [(ngModel)]="application.montoSolicitado"
+              class="form-control"
+              min="0"
+              step="0.01"
+              [class.error]="submitted && getErrorMessage('montoSolicitado')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('montoSolicitado')">
+              {{ getErrorMessage('montoSolicitado') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label for="plazoMeses">Plazo (meses) *</label>
+            <input 
+              type="number" 
+              id="plazoMeses" 
+              name="plazoMeses"
+              [(ngModel)]="application.plazoMeses"
+              class="form-control"
+              min="1"
+              max="360"
+              [class.error]="submitted && getErrorMessage('plazoMeses')"
+              required>
+            <span class="error-message" *ngIf="submitted && getErrorMessage('plazoMeses')">
+              {{ getErrorMessage('plazoMeses') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="info-box" *ngIf="application.montoSolicitado > 0 && application.plazoMeses > 0">
+          <p><strong>Pago Mensual Estimado:</strong> ${{ pagoMensualEstimado | number:'1.2-2' }} / mes</p>
+        </div>
+      </section>
+
+      <!-- Historial Crediticio -->
+      <section class="form-section">
+        <h3>Historial Crediticio</h3>
+        
+        <div class="form-group">
+          <label for="historialCrediticio">Historial Crediticio *</label>
+          <select 
+            id="historialCrediticio" 
+            name="historialCrediticio"
+            [(ngModel)]="application.historialCrediticio"
+            class="form-control"
+            required>
+            <option value="excelente">Excelente</option>
+            <option value="bueno">Bueno</option>
+            <option value="regular">Regular</option>
+            <option value="malo">Malo</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Información Laboral -->
+      <section class="form-section">
+        <h3>Información Laboral</h3>
+        
+        <div class="form-group">
+          <label for="empleoActual">Empleo Actual *</label>
+          <input 
+            type="text" 
+            id="empleoActual" 
+            name="empleoActual"
+            [(ngModel)]="application.empleoActual"
+            class="form-control"
+            placeholder="Ej: Desarrollador de Software"
+            [class.error]="submitted && getErrorMessage('empleoActual')"
+            required>
+          <span class="error-message" *ngIf="submitted && getErrorMessage('empleoActual')">
+            {{ getErrorMessage('empleoActual') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label for="tiempoEmpleo">Tiempo en Empleo Actual (meses) *</label>
+          <input 
+            type="number" 
+            id="tiempoEmpleo" 
+            name="tiempoEmpleo"
+            [(ngModel)]="application.tiempoEmpleo"
+            class="form-control"
+            min="0"
+            [class.error]="submitted && getErrorMessage('tiempoEmpleo')"
+            required>
+          <span class="error-message" *ngIf="submitted && getErrorMessage('tiempoEmpleo')">
+            {{ getErrorMessage('tiempoEmpleo') }}
+          </span>
+        </div>
+      </section>
+
+      <!-- Garantía -->
+      <section class="form-section">
+        <h3>Garantía</h3>
+        
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              id="tieneGarantia"
+              name="tieneGarantia"
+              [(ngModel)]="application.tieneGarantia">
+            <span>Tengo una garantía para ofrecer</span>
+          </label>
+        </div>
+
+        <div class="form-group" *ngIf="application.tieneGarantia">
+          <label for="valorGarantia">Valor de la Garantía ($) *</label>
+          <input 
+            type="number" 
+            id="valorGarantia" 
+            name="valorGarantia"
+            [(ngModel)]="application.valorGarantia"
+            class="form-control"
+            min="0"
+            step="0.01"
+            [class.error]="submitted && getErrorMessage('valorGarantia')"
+            [required]="application.tieneGarantia">
+          <span class="error-message" *ngIf="submitted && getErrorMessage('valorGarantia')">
+            {{ getErrorMessage('valorGarantia') }}
+          </span>
+        </div>
+      </section>
+
+      <!-- Botón de Envío -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-submit"
+          [disabled]="loading">
+          <span *ngIf="!loading">Evaluar Solicitud</span>
+          <span *ngIf="loading">Evaluando...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

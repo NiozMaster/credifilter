@@ -1,0 +1,99 @@
+<div class="result-container" *ngIf="result && application">
+  <div class="result-card" [class.approved]="result.aprobado" [class.rejected]="!result.aprobado">
+    <!-- Icono de Estado -->
+    <div class="status-icon">
+      <div class="icon-circle" [class.approved]="result.aprobado" [class.rejected]="!result.aprobado">
+        <span *ngIf="result.aprobado" class="icon">✓</span>
+        <span *ngIf="!result.aprobado" class="icon">✗</span>
+      </div>
+    </div>
+
+    <!-- Título -->
+    <h2 class="result-title">
+      {{ result.aprobado ? '¡Solicitud Aprobada!' : 'Solicitud Rechazada' }}
+    </h2>
+
+    <!-- Score -->
+    <div class="score-section">
+      <div class="score-circle" [style.border-color]="getScoreColor()">
+        <div class="score-value" [style.color]="getScoreColor()">
+          {{ result.score }}
+        </div>
+        <div class="score-label">Score</div>
+      </div>
+      <p class="score-description">
+        Calificación: <strong>{{ getScoreLabel() }}</strong>
+      </p>
+    </div>
+
+    <!-- Detalles de Aprobación -->
+    <div class="details-section" *ngIf="result.aprobado">
+      <h3>Detalles de la Aprobación</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-label">Monto Aprobado:</span>
+          <span class="detail-value">${{ result.montoAprobado | number:'1.2-2' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Tasa de Interés:</span>
+          <span class="detail-value">{{ result.tasaInteres }}% anual</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Plazo:</span>
+          <span class="detail-value">{{ result.plazoAprobado }} meses</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Pago Mensual Estimado:</span>
+          <span class="detail-value">
+            ${{ (result.montoAprobado! / result.plazoAprobado!) | number:'1.2-2' }} / mes
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Razón -->
+    <div class="reason-section">
+      <h3>{{ result.aprobado ? 'Razón de Aprobación' : 'Razón de Rechazo' }}</h3>
+      <p class="reason-text">{{ result.razon }}</p>
+    </div>
+
+    <!-- Recomendaciones -->
+    <div class="recommendations-section" *ngIf="result.recomendaciones && result.recomendaciones.length > 0">
+      <h3>Recomendaciones</h3>
+      <ul class="recommendations-list">
+        <li *ngFor="let rec of result.recomendaciones">{{ rec }}</li>
+      </ul>
+    </div>
+
+    <!-- Información de la Solicitud -->
+    <div class="application-info">
+      <h3>Resumen de la Solicitud</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Solicitante:</span>
+          <span class="info-value">{{ application.nombreCompleto }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Producto:</span>
+          <span class="info-value">{{ getProductoLabel(application.tipoProducto) }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Monto Solicitado:</span>
+          <span class="info-value">${{ application.montoSolicitado | number:'1.2-2' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Plazo Solicitado:</span>
+          <span class="info-value">{{ application.plazoMeses }} meses</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de Acción -->
+    <div class="action-buttons">
+      <button class="btn-primary" (click)="nuevaSolicitud()">
+        Nueva Solicitud
+      </button>
+    </div>
+  </div>
+</div>
+
